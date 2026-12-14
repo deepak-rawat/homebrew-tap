@@ -35,9 +35,20 @@ cairn .
 The application bundle is installed at `$(brew --prefix codecairn)/codecairn.app`.
 It uses Homebrew-managed libraries and is not a portable app.
 
-## Update
+## Install TextScope
+
+[TextScope](https://github.com/deepak-rawat/textscope) filters and navigates large text files.
+
+```sh
+brew install --build-from-source deepak-rawat/tap/textscope
+brew test deepak-rawat/tap/textscope
+tscope sample.log
+```
+
+## Update installed formulae
 
 ```sh
 brew update
 brew upgrade deepak-rawat/tap/codecairn
+brew upgrade deepak-rawat/tap/textscope
 ```

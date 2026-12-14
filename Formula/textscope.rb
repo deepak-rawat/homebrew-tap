@@ -1,0 +1,54 @@
+class Textscope < Formula
+  desc "View, filter and navigate large text files"
+  homepage "https://github.com/deepak-rawat/textscope"
+  url "https://github.com/deepak-rawat/textscope/releases/download/textscope-v0.1.4/textscope-0.1.4-source.tar.gz"
+  version "0.1.4"
+  sha256 "4bb82d9eff015d8f8bf8053a67adfe146c0675c849687ee3809eb9fee6440d18"
+  license "MIT"
+
+  depends_on :arch => :arm64
+  depends_on :macos => :tahoe
+  depends_on "cmake" => :build
+  depends_on "ninja" => :build
+  depends_on "pkgconf" => :build
+  depends_on "qt"
+  depends_on "pcre2"
+
+  def install
+    prefixes = %w[qt pcre2].map { |name| Formula[name].opt_prefix.realpath }
+    cmake = Formula["cmake"].opt_bin/"cmake"
+    system cmake, "-S", ".", "-B", "build", "-G", "Ninja", *std_cmake_args,
+           "-DCMAKE_MAKE_PROGRAM=#{Formula["ninja"].opt_bin}/ninja",
+           "-DCMAKE_PREFIX_PATH=#{prefixes.join(";")}",
+           "-DCMAKE_OSX_ARCHITECTURES=arm64",
+           "-DCMAKE_OSX_DEPLOYMENT_TARGET=26.0",
+           "-DTEXTSCOPE_BUNDLE_RUNTIME=OFF",
+           "-DTEXTSCOPE_BUILD_TESTS=ON",
+           "-DTEXTSCOPE_BUILD_BENCHMARKS=OFF",
+           "-DTEXTSCOPE_BUILD_PERFORMANCE_TESTS=OFF",
+           "-DTEXTSCOPE_BUILD_EXAMPLE_PLUGIN=ON",
+           "-DTEXTSCOPE_INSTALL_EXAMPLE_PLUGIN=OFF"
+    system cmake, "--build", "build"
+    ENV["QT_QPA_PLATFORM"] = "offscreen"
+    system Formula["cmake"].opt_bin/"ctest", "--test-dir", "build", "--output-on-failure"
+    system cmake, "--install", "build"
+    bin.install_symlink prefix/"textscope.app/Contents/MacOS/textscope"
+    bin.install_symlink prefix/"textscope.app/Contents/MacOS/tscope"
+  end
+
+  def post_install
+    system "/usr/bin/codesign", "--force", "--deep", "--sign", "-", prefix/"textscope.app"
+  end
+
+  def caveats
+    <<~EOS
+      The app is installed at #{prefix}/textscope.app.
+      Launch from a terminal with: tscope sample.log
+      This source-built app uses Homebrew libraries; it is not a standalone bundle.
+    EOS
+  end
+
+  test do
+    assert_match "TextScope #{version}", shell_output("#{bin}/tscope --version")
+  end
+end
