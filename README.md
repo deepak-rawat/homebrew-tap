@@ -37,13 +37,28 @@ It uses Homebrew-managed libraries and is not a portable app.
 
 ## Install TextScope
 
-[TextScope](https://github.com/deepak-rawat/textscope) filters and navigates large text files.
+[TextScope](https://github.com/deepak-rawat/textscope) views, filters, and navigates large text files.
 
 ```sh
-brew install --build-from-source deepak-rawat/tap/textscope
+brew install deepak-rawat/tap/textscope
+```
+
+Homebrew builds TextScope from source, installs its required dependencies, and runs
+the test suite during the build. To check the installed command:
+
+```sh
 brew test deepak-rawat/tap/textscope
+```
+
+Launch TextScope with a text file:
+
+```sh
 tscope sample.log
 ```
+
+The application bundle is installed at `$(brew --prefix textscope)/textscope.app`.
+Both `tscope` and `textscope` are available as terminal commands.
+The app uses Homebrew-managed libraries and is not a standalone bundle.
 
 ## Update installed formulae
 
