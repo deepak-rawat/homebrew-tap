@@ -1,9 +1,9 @@
 class Textscope < Formula
   desc "View, filter and navigate large text files"
   homepage "https://github.com/deepak-rawat/textscope"
-  url "https://github.com/deepak-rawat/textscope/releases/download/textscope-v0.1.4/textscope-0.1.4-source.tar.gz"
-  version "0.1.4"
-  sha256 "4bb82d9eff015d8f8bf8053a67adfe146c0675c849687ee3809eb9fee6440d18"
+  url "https://github.com/deepak-rawat/textscope/releases/download/textscope-v0.1.5/textscope-0.1.5-source.tar.gz"
+  version "0.1.5"
+  sha256 "52424dcc8a79b1cebbbd34926748d878c009a63f1787bc56a5d042454c79ffcd"
   license "MIT"
 
   depends_on :arch => :arm64
