@@ -1,12 +1,12 @@
 # Homebrew Tap
 
-Homebrew formulae maintained by [deepak-rawat](https://github.com/deepak-rawat).
+Homebrew formulae and casks maintained by [deepak-rawat](https://github.com/deepak-rawat).
 
 ## Requirements
 
 - [Homebrew](https://brew.sh/)
 - Apple Silicon Mac (arm64)
-- macOS Tahoe (26) or later
+- macOS Tahoe (26) or later for CodeCairn and TextScope; macOS 13.3 or later for Toller
 
 ## Add the tap
 
@@ -60,10 +60,21 @@ The application bundle is installed at `$(brew --prefix textscope)/textscope.app
 Both `tscope` and `textscope` are available as terminal commands.
 The app uses Homebrew-managed libraries and is not a standalone bundle.
 
-## Update installed formulae
+## Install Toller
+
+[Toller](https://github.com/deepak-rawat/toller) is a menu bar app for polishing English drafts.
+
+```sh
+brew install --cask deepak-rawat/tap/toller
+```
+
+The app is ad-hoc signed, not notarized. The optional local model downloads separately on first launch.
+
+## Update installed formulae and casks
 
 ```sh
 brew update
 brew upgrade deepak-rawat/tap/codecairn
 brew upgrade deepak-rawat/tap/textscope
+brew upgrade --cask deepak-rawat/tap/toller
 ```
